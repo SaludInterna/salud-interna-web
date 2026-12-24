@@ -205,8 +205,27 @@ describe("vitals, consultation, follow-up, and plan schemas", () => {
       staffInviteSchema.parse({
         email: "  Nuevo@Clinic.GT ",
         role: "doctor",
-      }).email
-    ).toBe("nuevo@clinic.gt");
+      })
+    ).toMatchObject({
+      email: "nuevo@clinic.gt",
+      temporary_password: null,
+    });
+
+    expect(
+      staffInviteSchema.safeParse({
+        email: "nuevo@clinic.gt",
+        role: "doctor",
+        temporary_password: "short",
+      }).success
+    ).toBe(false);
+
+    expect(
+      staffInviteSchema.parse({
+        email: "nuevo@clinic.gt",
+        role: "doctor",
+        temporary_password: "TempPassword123!",
+      }).temporary_password
+    ).toBe("TempPassword123!");
 
     expect(
       staffUpdateSchema.safeParse({ status: "active", role: null }).success

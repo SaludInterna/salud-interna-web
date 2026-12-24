@@ -50,17 +50,17 @@ Reference documents:
 
 ## Phase 2: Authentication, Authorization & Sysadmin Panel
 
-- [ ] Configure Supabase Auth with Email/Password and Google OAuth, verifying automatic identity linking for same verified email
-- [ ] Implement Login (`/login`), OAuth callback (`/auth/callback`), Password Reset (`/auth/recuperar`), and Logout flows in Spanish
-- [ ] Implement `Acceso pendiente` (`/acceso-pendiente`) screen for authenticated users with `pending` or `deactivated` status
-- [ ] Implement Next.js middleware and server-side route/API guards enforcing `ARCHITECTURE.md` access matrix (blocking `sysadmin` from all clinical routes and APIs)
-- [ ] Create documented `scripts/bootstrap-sysadmin.ts` script for initial `Sysadmin` provisioning
-- [ ] Build Sysadmin User & Role Management panel (`/admin/usuarios`) and `/api/admin/users*` endpoints:
-  - [ ] List staff accounts with role and status (`Activo`, `Pendiente`, `Desactivado`)
-  - [ ] Invite/create staff account with pre-assigned role (`Doctor` or `Administrador`)
-  - [ ] Approve pending users and assign or update roles
-  - [ ] Deactivate and reactivate staff accounts without deleting audit references
-- [ ] Write unit, integration, and Playwright E2E tests covering login, password reset, pending-user blocking, Sysadmin user management, and strict Sysadmin privacy isolation
+- [x] Configure Supabase Auth with Email/Password and Google OAuth, verifying automatic identity linking for same verified email
+- [x] Implement Login (`/login`), OAuth callback (`/auth/callback`), Password Reset (`/auth/recuperar`), and Logout flows in Spanish
+- [x] Implement `Acceso pendiente` (`/acceso-pendiente`) screen for authenticated users with `pending` or `deactivated` status
+- [x] Implement Next.js middleware and server-side route/API guards enforcing `ARCHITECTURE.md` access matrix (blocking `sysadmin` from all clinical routes and APIs)
+- [x] Create documented `scripts/bootstrap-sysadmin.ts` script for initial `Sysadmin` provisioning
+- [x] Build Sysadmin User & Role Management panel (`/admin/usuarios`) and `/api/admin/users*` endpoints:
+  - [x] List staff accounts with role and status (`Activo`, `Pendiente`, `Desactivado`)
+  - [x] Invite/create staff account with pre-assigned role (`Doctor` or `Administrador`)
+  - [x] Approve pending users and assign or update roles
+  - [x] Deactivate and reactivate staff accounts without deleting audit references
+- [x] Write unit, integration, and Playwright E2E tests covering login, password reset, pending-user blocking, Sysadmin user management, and strict Sysadmin privacy isolation
 
 ---
 

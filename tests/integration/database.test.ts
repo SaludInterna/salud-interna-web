@@ -670,8 +670,9 @@ describe("Supabase PostgreSQL schema, triggers, RPCs, and RLS", () => {
       const allTables = ["staff_profiles", ...clinicalTables] as const;
 
       for (const table of allTables) {
-        const { data } = await anon.from(table).select("*");
-        expect(data, `anon should read 0 rows from ${table}`).toEqual([]);
+        const { data, error } = await anon.from(table).select("*");
+        expect(error, `anon should be denied access on ${table}`).not.toBeNull();
+        expect(data, `anon should receive no rows from ${table}`).toBeNull();
       }
     });
   });

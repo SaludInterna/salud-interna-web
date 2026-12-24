@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { createSeededStaffAccount } from "../helpers/db";
 
 test.describe("Salud Interna responsive layout shell smoke tests", () => {
-  test("renders Salud Interna layout shell in Spanish with no runtime errors or horizontal overflow", async ({
+  test("redirects unauthenticated visitors to /login and renders responsive doctor shell once signed in", async ({
     page,
     viewport,
   }) => {
@@ -17,10 +18,27 @@ test.describe("Salud Interna responsive layout shell smoke tests", () => {
       pageErrors.push(err.message);
     });
 
-    await page.goto("/");
+    const tag = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+    const doctor = await createSeededStaffAccount({
+      email: `smoke-doctor+${tag}@saludinterna.test`,
+      role: "doctor",
+      status: "active",
+      fullName: "Dr. Adolfo Acevedo",
+      specialty: "Medicina Interna",
+    });
 
+    // Unauthenticated access to / redirects cleanly to /login
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/login$/);
     await expect(page).toHaveTitle("Salud Interna");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
+
+    // Sign in as Doctor
+    await page.getByLabel("Correo electrónico").fill(doctor.email);
+    await page.getByLabel("Contraseña").fill(doctor.password);
+    await page.getByRole("button", { name: "Iniciar sesión" }).click();
+
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { name: "Inicio" })).toBeVisible();
     await expect(page.getByText(/SALI OS/i)).toHaveCount(0);
 
@@ -32,16 +50,13 @@ test.describe("Salud Interna responsive layout shell smoke tests", () => {
 
     const isMobile = (viewport?.width ?? 1280) < 1024;
     if (isMobile) {
-      // Mobile: desktop sidebar hidden; slide-over drawer opens via menu button
       const openMenuButton = page.getByRole("button", { name: "Abrir menú" });
       await expect(openMenuButton).toBeVisible();
       await openMenuButton.click();
 
       const drawer = page.getByRole("dialog", { name: "Menú de navegación" });
       await expect(drawer).toBeVisible();
-      await expect(
-        drawer.getByRole("link", { name: "Inicio" })
-      ).toBeVisible();
+      await expect(drawer.getByRole("link", { name: "Inicio" })).toBeVisible();
       await expect(
         drawer.getByRole("link", { name: "Pacientes" })
       ).toBeVisible();
@@ -52,15 +67,12 @@ test.describe("Salud Interna responsive layout shell smoke tests", () => {
       await drawer.getByRole("button", { name: "Cerrar menú" }).click();
       await expect(drawer).toBeHidden();
     } else {
-      // Desktop: fixed left sidebar is directly visible
       const sidebar = page.getByRole("complementary", {
         name: "Barra lateral",
       });
       await expect(sidebar).toBeVisible();
       await expect(sidebar.getByText("Salud Interna")).toBeVisible();
-      await expect(
-        sidebar.getByRole("link", { name: "Inicio" })
-      ).toBeVisible();
+      await expect(sidebar.getByRole("link", { name: "Inicio" })).toBeVisible();
       await expect(
         sidebar.getByRole("link", { name: "Pacientes" })
       ).toBeVisible();
@@ -85,6 +97,10 @@ test.describe("Salud Interna responsive layout shell smoke tests", () => {
         document.documentElement.clientWidth
     );
     expect(hasHorizontalOverflow).toBe(false);
+
+    // Sign out returns to /login
+    await page.getByRole("menuitem", { name: "Cerrar sesión" }).click();
+    await expect(page).toHaveURL(/\/login$/);
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

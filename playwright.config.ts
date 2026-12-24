@@ -1,6 +1,16 @@
+import fs from "node:fs";
+import path from "node:path";
+import dotenv from "dotenv";
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000);
+// Load local Docker Supabase credentials for isolated E2E runs so Playwright
+// never touches the hosted Supabase project configured in .env.local.
+const testEnvPath = path.resolve(__dirname, ".env.test.local");
+const testEnv: Record<string, string> = fs.existsSync(testEnvPath)
+  ? dotenv.parse(fs.readFileSync(testEnvPath))
+  : {};
+
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 3005);
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -33,8 +43,12 @@ export default defineConfig({
     ? undefined
     : {
         command: `npm run dev -- --port ${port} --hostname 127.0.0.1`,
-        url: baseURL,
-        reuseExistingServer: !process.env.CI,
+        url: `${baseURL}/login`,
+        reuseExistingServer: false,
         timeout: 120_000,
+        env: {
+          ...testEnv,
+          NEXT_DIST_DIR: ".next-playwright",
+        },
       },
 });

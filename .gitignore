@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-playwright/
 /out/
 
 # production
@@ -33,6 +34,8 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+oauth_secret.json
+client_secret_*.json
 
 # vercel
 .vercel

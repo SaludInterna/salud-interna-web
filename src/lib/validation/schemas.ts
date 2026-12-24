@@ -381,6 +381,18 @@ export const staffInviteSchema = z.object({
   ),
   role: staffRoleSchema,
   full_name: nullableText(150, "El nombre completo").optional().default(null),
+  temporary_password: z
+    .preprocess(
+      (val) =>
+        typeof val === "string" && val.trim().length === 0 ? null : val,
+      z
+        .string()
+        .min(8, "La contraseña temporal debe tener al menos 8 caracteres.")
+        .max(72, "La contraseña temporal no puede exceder 72 caracteres.")
+        .nullable()
+    )
+    .optional()
+    .default(null),
 });
 
 export const staffUpdateSchema = z

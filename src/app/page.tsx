@@ -1,17 +1,22 @@
-import { AppShell } from "@/components/layout/AppShell";
-import { EmptyState } from "@/components/ui/FeedbackStates";
 import { Stethoscope } from "lucide-react";
+import { requireActiveDoctorPage } from "@/lib/auth/guards";
+import { AuthenticatedShell } from "@/components/layout/AuthenticatedShell";
+import { EmptyState } from "@/components/ui/FeedbackStates";
 
 /**
- * Temporary Phase 1 home route demonstrating the responsive Salud Interna layout shell.
- * Phase 2 wires authentication guards; Phase 8 implements the full Inicio dashboard.
+ * Doctor Home route (Inicio).
+ * Protected by requireActiveDoctorPage; Phase 8 populates live clinic metrics and drafts.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const auth = await requireActiveDoctorPage();
+  const displayName = auth.profile?.full_name || auth.email;
+  const specialty = auth.profile?.specialty || "Médico";
+
   return (
-    <AppShell
+    <AuthenticatedShell
       role="doctor"
-      userName="Salud Interna"
-      userSubtitle="Medicina Interna"
+      userName={displayName}
+      userSubtitle={specialty}
     >
       <div className="space-y-6">
         <div>
@@ -19,16 +24,16 @@ export default function HomePage() {
             Inicio
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Resumen general de la clínica.
+            Hola, {displayName}.
           </p>
         </div>
 
         <EmptyState
           icon={<Stethoscope className="h-5 w-5" aria-hidden="true" />}
-          title="Sistema base listo"
-          description="El diseño y la navegación responsiva de Salud Interna están configurados. Los módulos de autenticación, pacientes y consultas se habilitarán en las siguientes fases."
+          title="Panel principal listo"
+          description="El resumen de pacientes activos, borradores pendientes y consultas recientes se habilitará conforme se completen los módulos clínicos."
         />
       </div>
-    </AppShell>
+    </AuthenticatedShell>
   );
 }
