@@ -46,3 +46,10 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# playwright & test artifacts
+/playwright-report/
+/test-results/
+
+# supabase local CLI temp files
+/supabase/.temp/
