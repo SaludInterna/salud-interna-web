@@ -36,15 +36,15 @@ Reference documents:
   - [x] Vitest configuration for unit and integration tests
   - [x] Playwright configuration for desktop and mobile end-to-end tests
   - [x] Test database seeding/cleanup utilities and npm scripts
-- [ ] Implement the `Salud Interna` responsive layout shell per `UI_DESIGN.md` (Spanish UI, simple SVG icons, no emojis, no redundant pills/badges/chips, no `SALI OS` label):
-  - [ ] Indigo sidebar (`#0B1F4D`) with Doctor items (`Inicio`, `Pacientes`, `Configuración`) and Sysadmin item (`Usuarios`), plus mobile slide-over drawer
-  - [ ] Top bar with global patient search (`Buscar paciente por nombre, DPI, expediente o teléfono`) and signed-in user menu
-  - [ ] Color palette and typography tokens (`#2563EB` primary, `#60A5FA` secondary, `#8B5CF6` accent, `#F8FAFC` background, `#FFFFFF` surface, `#E2E8F0` border, `#1F2937` text)
-- [ ] Build shared UI components and domain utilities:
-  - [ ] Soft-required field markers and reusable non-blocking confirmation modal (`Campos sin completar`)
-  - [ ] Standard loading, empty, and error state components
-  - [ ] Shared Zod schemas matching `DATABASE_DESIGN.md` bounds, whitespace-to-`null` normalizer, age calculator, and WhatsApp `+502` link helper
-- [ ] Add unit and Playwright E2E smoke tests verifying layout rendering on desktop and mobile viewports
+- [x] Implement the `Salud Interna` responsive layout shell per `UI_DESIGN.md` (Spanish UI, simple SVG icons, no emojis, no redundant pills/badges/chips, no `SALI OS` label):
+  - [x] Indigo sidebar (`#0B1F4D`) with Doctor items (`Inicio`, `Pacientes`, `Configuración`) and Sysadmin item (`Usuarios`), plus mobile slide-over drawer
+  - [x] Top bar with global patient search (`Buscar paciente por nombre, DPI, expediente o teléfono`) and signed-in user menu
+  - [x] Color palette and typography tokens (`#2563EB` primary, `#60A5FA` secondary, `#8B5CF6` accent, `#F8FAFC` background, `#FFFFFF` surface, `#E2E8F0` border, `#1F2937` text)
+- [x] Build shared UI components and domain utilities:
+  - [x] Soft-required field markers and reusable non-blocking confirmation modal (`Campos sin completar`)
+  - [x] Standard loading, empty, and error state components
+  - [x] Shared Zod schemas matching `DATABASE_DESIGN.md` bounds, whitespace-to-`null` normalizer, age calculator, and WhatsApp `+502` link helper
+- [x] Add unit and Playwright E2E smoke tests verifying layout rendering on desktop and mobile viewports
 
 ---
 

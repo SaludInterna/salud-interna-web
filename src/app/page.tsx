@@ -1,34 +1,34 @@
+import { AppShell } from "@/components/layout/AppShell";
+import { EmptyState } from "@/components/ui/FeedbackStates";
+import { Stethoscope } from "lucide-react";
+
+/**
+ * Temporary Phase 1 home route demonstrating the responsive Salud Interna layout shell.
+ * Phase 2 wires authentication guards; Phase 8 implements the full Inicio dashboard.
+ */
 export default function HomePage() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <section className="w-full max-w-md rounded-xl border border-border-subtle bg-surface p-8 shadow-xs">
-        <div className="flex items-center gap-3">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 32 32"
-            className="h-9 w-9 shrink-0"
-            fill="none"
-          >
-            <rect width="32" height="32" rx="8" fill="#0B1F4D" />
-            <path
-              d="M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6V8Z"
-              fill="#60A5FA"
-            />
-          </svg>
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-ink">
-              Salud Interna
-            </h1>
-            <p className="text-sm text-ink-muted">
-              Sistema de gestión clínica
-            </p>
-          </div>
+    <AppShell
+      role="doctor"
+      userName="Salud Interna"
+      userSubtitle="Medicina Interna"
+    >
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">
+            Inicio
+          </h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            Resumen general de la clínica.
+          </p>
         </div>
-        <p className="mt-6 text-sm leading-6 text-ink-muted">
-          Base del proyecto inicializada correctamente. Los módulos clínicos se
-          habilitarán progresivamente en las siguientes fases.
-        </p>
-      </section>
-    </main>
+
+        <EmptyState
+          icon={<Stethoscope className="h-5 w-5" aria-hidden="true" />}
+          title="Sistema base listo"
+          description="El diseño y la navegación responsiva de Salud Interna están configurados. Los módulos de autenticación, pacientes y consultas se habilitarán en las siguientes fases."
+        />
+      </div>
+    </AppShell>
   );
 }

@@ -20,3 +20,21 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
 }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+  }
+
+  [data-print-mode="prescription"] [data-print-section="exams"] {
+    display: none !important;
+  }
+
+  [data-print-mode="exams"] [data-print-section="prescription"] {
+    display: none !important;
+  }
+}
