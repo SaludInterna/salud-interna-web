@@ -16,26 +16,26 @@ Reference documents:
 
 - [x] Confirm pending clarifications with the doctor in `docs/doctor/DATA_MODEL.md` (`clinical_impression` and `diagnosis` included on `Reconsulta`; `chief_complaint` kept on `Consulta` only)
 - [x] Complete data-model, UI, and architecture design specifications (`DATABASE_DESIGN.md`, `UI_DESIGN.md`, `ARCHITECTURE.md`)
-- [ ] Create versioned Supabase PostgreSQL migrations implementing `DATABASE_DESIGN.md`:
-  - [ ] Core tables (`staff_profiles`, `clinic_settings`, `patients` with `record_number` sequence & nullable 13-digit `dpi`, `past_medical_history`, `consultations` with split `systolic_bp`/`diastolic_bp`, `follow_up_consultations`, `plans` with exclusive arc & `share_token`, `record_revisions`)
-  - [ ] Extreme medical `CHECK` constraints, exact `NUMERIC` types, `TEXT` length safety caps, and partial unique indexes
-  - [ ] Database triggers (`set_updated_at`, `prevent_permanent_deletes`, `prevent_unfinalize`, `validate_clinical_relationships`, `capture_clinical_revision`, `protect_record_revisions`, `clear_male_gynecological_history`)
-  - [ ] Atomic Postgres RPCs (`create_patient_with_history`, `save_consultation_with_plan`, `save_follow_up_with_plan`, `update_finalized_clinical_record`, `regenerate_plan_share_token`, `get_public_plan_by_token`)
-- [ ] Implement and verify Supabase Row-Level Security (RLS) policies:
-  - [ ] Active `doctor` role accesses shared clinic patient and clinical tables (draft-only `DELETE` on consultations/follow-ups/plans)
-  - [ ] `sysadmin` role has zero read/write access to all medical tables and `record_revisions`
-  - [ ] `anon` role has zero direct table access (public plans served strictly via `get_public_plan_by_token`)
+- [x] Create versioned Supabase PostgreSQL migrations implementing `DATABASE_DESIGN.md`:
+  - [x] Core tables (`staff_profiles`, `clinic_settings`, `patients` with `record_number` sequence & nullable 13-digit `dpi`, `past_medical_history`, `consultations` with split `systolic_bp`/`diastolic_bp`, `follow_up_consultations`, `plans` with exclusive arc & `share_token`, `record_revisions`)
+  - [x] Extreme medical `CHECK` constraints, exact `NUMERIC` types, `TEXT` length safety caps, and partial unique indexes
+  - [x] Database triggers (`set_updated_at`, `prevent_permanent_deletes`, `prevent_unfinalize`, `validate_clinical_relationships`, `capture_clinical_revision`, `protect_record_revisions`, `clear_male_gynecological_history`)
+  - [x] Atomic Postgres RPCs (`create_patient_with_history`, `save_consultation_with_plan`, `save_follow_up_with_plan`, `update_finalized_clinical_record`, `regenerate_plan_share_token`, `get_public_plan_by_token`)
+- [x] Implement and verify Supabase Row-Level Security (RLS) policies:
+  - [x] Active `doctor` role accesses shared clinic patient and clinical tables (draft-only `DELETE` on consultations/follow-ups/plans)
+  - [x] `sysadmin` role has zero read/write access to all medical tables and `record_revisions`
+  - [x] `anon` role has zero direct table access (public plans served strictly via `get_public_plan_by_token`)
 
 ---
 
 ## Phase 1: Project Foundation, Design System & Testing Infrastructure
 
-- [ ] Initialize Next.js (App Router, TypeScript) project with Tailwind CSS, `Inter` font, and Zod validation library
-- [ ] Configure Supabase SSR/client/server helpers, keeping `SUPABASE_SECRET_KEY` strictly server-only
-- [ ] Set up testing infrastructure:
-  - [ ] Vitest configuration for unit and integration tests
-  - [ ] Playwright configuration for desktop and mobile end-to-end tests
-  - [ ] Test database seeding/cleanup utilities and npm scripts
+- [x] Initialize Next.js (App Router, TypeScript) project with Tailwind CSS, `Inter` font, and Zod validation library
+- [x] Configure Supabase SSR/client/server helpers, keeping `SUPABASE_SECRET_KEY` strictly server-only
+- [x] Set up testing infrastructure:
+  - [x] Vitest configuration for unit and integration tests
+  - [x] Playwright configuration for desktop and mobile end-to-end tests
+  - [x] Test database seeding/cleanup utilities and npm scripts
 - [ ] Implement the `Salud Interna` responsive layout shell per `UI_DESIGN.md` (Spanish UI, simple SVG icons, no emojis, no redundant pills/badges/chips, no `SALI OS` label):
   - [ ] Indigo sidebar (`#0B1F4D`) with Doctor items (`Inicio`, `Pacientes`, `Configuración`) and Sysadmin item (`Usuarios`), plus mobile slide-over drawer
   - [ ] Top bar with global patient search (`Buscar paciente por nombre, DPI, expediente o teléfono`) and signed-in user menu
