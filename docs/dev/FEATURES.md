@@ -66,12 +66,12 @@ Reference documents:
 
 ## Phase 3: Clinic & Doctor Profile Settings (`Configuración`)
 
-- [ ] Implement `/api/settings*` routes for reading and updating shared `clinic_settings` and personal `staff_profiles` metadata
-- [ ] Build `Configuración` (`/configuracion`) page:
-  - [ ] Shared clinic metadata (`Nombre de la clínica`, `Dirección`, `Teléfono`)
-  - [ ] Personal doctor profile (`Nombre completo`, `Especialidad`, `Número de colegiado`)
-  - [ ] Live preview of the printed prescription header
-- [ ] Write unit, integration, and Playwright E2E tests for settings validation and persistence
+- [x] Implement `/api/settings*` routes for reading and updating shared `clinic_settings` and personal `staff_profiles` metadata
+- [x] Build `Configuración` (`/configuracion`) page:
+  - [x] Shared clinic metadata (`Nombre de la clínica`, `Dirección`, `Teléfono`)
+  - [x] Personal doctor profile (`Nombre completo`, `Especialidad`, `Número de colegiado`)
+  - [x] Live preview of the printed prescription header
+- [x] Write unit, integration, and Playwright E2E tests for settings validation and persistence
 
 ---
 
@@ -168,3 +168,4 @@ Items from `SPEC.md` and `docs/refs` explicitly deferred beyond V1:
 - CIE-10 structured diagnosis coding
 - Automatic BMI (`IMC`) calculation
 - Rich-text formatting toolbar for clinical notes and plans
+- Custom SMTP server configuration for Supabase Auth emails (staff invitations and password resets beyond built-in rate limits)
