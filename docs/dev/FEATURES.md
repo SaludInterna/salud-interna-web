@@ -77,21 +77,21 @@ Reference documents:
 
 ## Phase 4: Patient Management (`Paciente` & `Antecedentes`)
 
-- [ ] Implement `/api/patients*` routes backed by `create_patient_with_history` RPC (no delete endpoints)
-- [ ] Build Patients directory (`/pacientes`) with **`Activos`** and **`Archivados`** tabs:
-  - [ ] Paginated list showing name, age, gender, DPI (or `Sin DPI · Expediente`), and phone
-  - [ ] Search by name, DPI, `Expediente` (`record_number`), or phone (shared with global top-bar search)
-  - [ ] Sort options (`Última actualización`, `Nombre (A-Z)`)
-- [ ] Build New Patient page (`/pacientes/nuevo`) as a single scrollable 3-card form (`Datos generales`, `Contactos de emergencia`, `Antecedentes`) with sticky save bar:
-  - [ ] Hard-require `Nombres`, `Apellidos`, `Fecha de nacimiento`, `Género`, and `DPI` (or `Sin DPI` checked)
-  - [ ] DPI rules: 13-digit numeric validation + uniqueness check; `Sin DPI` sets `dpi = NULL` and assigns auto-generated unique `record_number` (`SI-000001`)
-  - [ ] Soft-require contact fields and `Antecedentes` fields with visual indicators and confirmation modal on save with blanks
-  - [ ] Hide `Antecedentes ginecológicos` when `Género` is `Masculino` and store `NULL`
-- [ ] Build Patient Profile page (`/pacientes/[id]`):
-  - [ ] Display general information, `Expediente`, emergency contacts, and `Antecedentes`
-  - [ ] Edit flows for `Paciente` and `Antecedentes` (including replacing `Sin DPI` with a validated unique 13-digit DPI, and clearing `gynecological_history` if gender is corrected to `Masculino`)
-  - [ ] Archive (`Archivar paciente`) and Reactivate (`Reactivar paciente`) actions with confirmation modals
-- [ ] Write unit, integration, and Playwright E2E tests covering DPI validation/skip/replacement, soft-required warning modal, male/female gynecological history handling, search, and `Activos`/`Archivados` tabs
+- [x] Implement `/api/patients*` routes backed by `create_patient_with_history` RPC (no delete endpoints)
+- [x] Build Patients directory (`/pacientes`) with **`Activos`** and **`Archivados`** tabs:
+  - [x] Paginated list showing name, age, gender, DPI (or `Sin DPI · Expediente`), and phone
+  - [x] Search by name, DPI, `Expediente` (`record_number`), or phone (shared with global top-bar search)
+  - [x] Sort options (`Última actualización`, `Nombre (A-Z)`)
+- [x] Build New Patient page (`/pacientes/nuevo`) as a single scrollable 3-card form (`Datos generales`, `Contactos de emergencia`, `Antecedentes`) with sticky save bar:
+  - [x] Hard-require `Nombres`, `Apellidos`, `Fecha de nacimiento`, `Género`, and `DPI` (or `Sin DPI` checked)
+  - [x] DPI rules: 13-digit numeric validation + uniqueness check; `Sin DPI` sets `dpi = NULL` and assigns auto-generated unique `record_number` (`SI-000001`)
+  - [x] Soft-require contact fields and `Antecedentes` fields with visual indicators and confirmation modal on save with blanks
+  - [x] Hide `Antecedentes ginecológicos` when `Género` is `Masculino` and store `NULL`
+- [x] Build Patient Profile page (`/pacientes/[id]`):
+  - [x] Display general information, `Expediente`, emergency contacts, and `Antecedentes`
+  - [x] Edit flows for `Paciente` and `Antecedentes` (including replacing `Sin DPI` with a validated unique 13-digit DPI, and clearing `gynecological_history` if gender is corrected to `Masculino`)
+  - [x] Archive (`Archivar paciente`) and Reactivate (`Reactivar paciente`) actions with confirmation modals
+- [x] Write unit, integration, and Playwright E2E tests covering DPI validation/skip/replacement, soft-required warning modal, male/female gynecological history handling, search, and `Activos`/`Archivados` tabs
 
 ---
 
